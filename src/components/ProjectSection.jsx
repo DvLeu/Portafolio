@@ -1,10 +1,25 @@
-import { ArrowRight, Code2, ExternalLink, Github, Lock } from "lucide-react";
+import {
+  ArrowRight,
+  Braces,
+  Calculator,
+  Clapperboard,
+  ExternalLink,
+  Fingerprint,
+  Github,
+  GraduationCap,
+  LayoutTemplate,
+  Lock,
+  Stethoscope,
+  Trophy,
+  Wrench,
+} from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { Tag } from "./Tag";
 
 const projects = [
   {
     title: "On-Demand Home Services Mobile App",
+    logo: Wrench,
     description:
       "Built and hardened the 5-microservice Java 21/Quarkus backend of an on-demand mobile app that matches customers with nearby providers for home jobs and errands, running on Google Cloud (Cloud Run, Pub/Sub, PostgreSQL/PostGIS) with Peiix payments, provider payouts with encrypted bank data, and Firebase/OIDC auth.",
     tags: ["Java 21", "Quarkus", "Microservices", "GCP", "PostGIS", "Payments"],
@@ -12,6 +27,7 @@ const projects = [
   },
   {
     title: "Multi-Tenant Workforce Identity Platform",
+    logo: Fingerprint,
     description:
       "Built the Python 3.12/FastAPI backend for a regulated workforce identity and employment-records platform on AWS (ECS, RDS, Cognito), enforcing multi-tenant isolation and scoped RBAC in PostgreSQL 16 itself via Row Level Security and SECURITY DEFINER functions, with append-only audit trails, idempotent commands and OpenAPI 3.1 contracts.",
     tags: ["Python", "FastAPI", "PostgreSQL 16", "RLS", "AWS", "Multi-Tenant RBAC"],
@@ -19,6 +35,7 @@ const projects = [
   },
   {
     title: "WorldCupPredicter",
+    logo: Trophy,
     description:
       "Football match probability app focused on the 2026 World Cup. Combines Poisson goal models with the Dixon-Coles adjustment, time and tournament weighting, and ELO ratings to show win/draw odds, expected goals, and scoreline heatmaps.",
     tags: ["Python", "Dash", "Plotly", "pandas", "SciPy", "Vercel"],
@@ -27,6 +44,7 @@ const projects = [
   },
   {
     title: "Alvasu Cost Center",
+    logo: Calculator,
     description:
       "Offline-first desktop app for a beverage business: tracks ingredient prices, daily production, and per-flavor costs. A Flask API keeps all cost logic in one place, so the browser and Electron builds share the same results.",
     tags: ["React", "Flask", "SQLite", "Electron", "Vite"],
@@ -34,22 +52,23 @@ const projects = [
   },
   {
     title: "HealthMed",
+    logo: Stethoscope,
     description:
       "Session-based medical diagnosis REST API. Collects patient data and initial symptoms, asks adaptive yes/no questions to narrow down candidates, and returns the three most likely conditions ranked by a two-way symptom similarity score.",
-    image: "/projects/HealthMed.png",
     tags: ["Python", "FastAPI", "Pydantic", "KNN", "REST API"],
     githubUrl: "https://github.com/DvLeu/HealthMed",
   },
   {
     title: "Cineteca Digital",
+    logo: Clapperboard,
     description:
       "Digital cinematheque with a Flask REST API for movies, users, ratings, and comments, MongoDB aggregation-based statistics and recommendations, an Angular frontend, and a Dockerized Cassandra data model.",
-    image: "/projects/Cineteca.png",
     tags: ["Python", "Flask", "MongoDB", "Angular", "Cassandra", "Docker"],
     githubUrl: "https://github.com/DvLeu/CinetecaDigital",
   },
   {
     title: "Lnap — Educational Programming Tools",
+    logo: GraduationCap,
     description:
       "Two tools delivered under an institutional research contract: an interactive programming visualization platform and a pseudocode-to-Python translator, adopted in live lectures and validated by 80+ first-semester students.",
     tags: ["Python", "Education", "Research"],
@@ -57,17 +76,17 @@ const projects = [
   },
   {
     title: "RustParser",
+    logo: Braces,
     description:
       "Compiler front-end for a subset of Rust. A JavaCC grammar defines the lexer and parser that validate variable and function declarations, control flow, comments, and arithmetic and logical expressions.",
-    image: "/projects/RustCompiler.png",
     tags: ["Java", "JavaCC", "Compiler Design", "Rust"],
     githubUrl: "https://github.com/DvLeu/RustCodeAnalyzer",
   },
   {
     title: "Web Portfolio",
+    logo: LayoutTemplate,
     description:
       "This site: a personal portfolio with dark/light themes, scroll reveal animations, and a responsive layout, deployed on Vercel.",
-    image: "/projects/Portafolio.png",
     tags: ["React", "JavaScript", "Tailwind CSS", "Vite", "Vercel"],
     githubUrl: "https://github.com/DvLeu/Portafolio",
   },
@@ -90,24 +109,12 @@ export const ProjectSection = () => {
               className="bg-card rounded-lg overflow-hidden shadow-xs card-hover"
             >
               <div className="h-48 overflow-hidden">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div
-                    aria-hidden="true"
-                    className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 via-primary/5 to-transparent"
-                  >
-                    {project.privateNote ? (
-                      <Lock size={48} className="text-primary/70" />
-                    ) : (
-                      <Code2 size={48} className="text-primary/70" />
-                    )}
-                  </div>
-                )}
+                <div
+                  aria-hidden="true"
+                  className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 via-primary/5 to-transparent"
+                >
+                  <project.logo size={56} strokeWidth={1.5} className="text-primary" />
+                </div>
               </div>
               <div className="p-6">
                 <div className="flex flex-wrap gap-2 mb-4">
