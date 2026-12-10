@@ -3,9 +3,24 @@ import { SectionHeader } from "./SectionHeader";
 
 // Headline numbers from the CV, for a quick recruiter scan
 const stats = [
-  { value: "180×", label: "faster data collection" },
-  { value: "5+", label: "data sources unified" },
-  { value: "80+", label: "students using my tools" },
+  {
+    value: "180×",
+    label:
+      "faster BI reports. I automated a manual download process, cutting it from 30 minutes to 10 seconds.",
+    where: "TenarisTamsa",
+  },
+  {
+    value: "5+",
+    label:
+      "data sources (SQL, CSV, XML, Excel) combined into one Python ETL pipeline for the analytics team.",
+    where: "TenarisTamsa",
+  },
+  {
+    value: "80+",
+    label:
+      "first-semester students learned programming with tools I built, used in live lectures.",
+    where: "TecNM research",
+  },
 ];
 
 const education = [
@@ -58,26 +73,31 @@ export const AboutSection = () => {
             </div>
 
             <p className="text-muted-foreground">
-              I'm a Software Engineer specializing in{" "}
-              <Highlight>backend development</Highlight>, with professional
-              experience building <Highlight>production APIs</Highlight>,{" "}
-              <Highlight>microservices</Highlight>, and automation solutions
-              using <Highlight>Python</Highlight> and{" "}
-              <Highlight>Java</Highlight>. At{" "}
-              <Highlight>ScaleFlow Technologies</Highlight>, I develop
-              cloud-native backend services, contribute to software architecture
-              decisions, and implement CI/CD workflows using AWS, Google Cloud,
+              I'm a backend engineer who enjoys turning slow, manual work into
+              systems that just run. Most of my time goes into{" "}
+              <Highlight>Python</Highlight> and <Highlight>Java</Highlight>,
+              building the <Highlight>APIs</Highlight> and{" "}
+              <Highlight>microservices</Highlight> that real products depend on.
+            </p>
+
+            <p className="text-muted-foreground">
+              Right now I'm at <Highlight>ScaleFlow Technologies</Highlight>,
+              where I build cloud services on AWS and Google Cloud, help decide
+              how our systems are designed, and keep deployments smooth with
               Docker, Terraform, and GitHub Actions.
             </p>
 
-            <dl className="grid grid-cols-3 gap-4 border-y py-5">
-              {stats.map(({ value, label }) => (
-                <div key={label}>
-                  <dt className="font-display text-2xl md:text-3xl font-bold text-primary">
+            <dl className="space-y-4 border-y py-5">
+              {stats.map(({ value, label, where }) => (
+                <div key={value} className="flex items-start gap-4">
+                  <dt className="w-20 shrink-0 font-display text-2xl md:text-3xl font-bold text-primary leading-none">
                     {value}
                   </dt>
-                  <dd className="text-xs text-muted-foreground leading-snug">
+                  <dd className="text-sm text-muted-foreground leading-snug">
                     {label}
+                    <span className="block mt-1 font-mono text-[10px] uppercase tracking-wider text-primary/80">
+                      {where}
+                    </span>
                   </dd>
                 </div>
               ))}
