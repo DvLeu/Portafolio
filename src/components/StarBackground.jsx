@@ -62,7 +62,14 @@ export const StarBackground = () => {
   const meteorRefs = useRef([]);
 
   useEffect(() => {
-    const handleResize = () => setStars(createStars());
+    // Mobile browsers fire resize when the address bar shows or hides while
+    // scrolling, so only a real width change (rotation, window resize) redraws
+    let lastWidth = window.innerWidth;
+    const handleResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      setStars(createStars());
+    };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -109,7 +116,8 @@ export const StarBackground = () => {
 
   return (
     <>
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      {/* Large viewport height keeps star positions steady as the address bar moves */}
+      <div className="fixed top-0 left-0 w-full h-lvh overflow-hidden pointer-events-none z-0">
         {stars.map((star) => (
           <div
             key={star.id}

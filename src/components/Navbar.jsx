@@ -50,6 +50,10 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+  }, [isMenuOpen]);
+
   const links = navItems.map((item) => (
     <a
       key={item.href}
@@ -65,62 +69,66 @@ export const Navbar = () => {
   );
 
   return (
-    <nav
-      className={cn(
-        "fixed w-full z-40 transition-all duration-300",
-        isScrolled
-          ? "py-3 bg-background/85 backdrop-blur-md shadow-xs"
-          : "py-5",
-      )}
-    >
-      <div className="container flex items-center justify-between">
-        <a
-          href="#hero"
-          className="flex items-center gap-2 text-xl font-bold text-primary"
-        >
-          <img
-            src={
-              isDarkMode
-                ? "/david-python-logo-dark.svg"
-                : "/david-python-logo.svg"
-            }
-            alt="David León Salas logo"
-            width={40}
-            height={40}
-          />
-          <span>
-            <span className="text-foreground">dvleu</span>.dev
-          </span>
-        </a>
+    <>
+      <nav
+        className={cn(
+          "fixed w-full z-40 transition-all duration-300",
+          isScrolled
+            ? "py-3 bg-background/85 backdrop-blur-md shadow-xs"
+            : "py-5",
+        )}
+      >
+        <div className="container flex items-center justify-between">
+          <a
+            href="#hero"
+            className="flex items-center gap-2 text-xl font-bold text-primary"
+          >
+            <img
+              src={
+                isDarkMode
+                  ? "/david-python-logo-dark.svg"
+                  : "/david-python-logo.svg"
+              }
+              alt="David León Salas logo"
+              width={40}
+              height={40}
+            />
+            <span>
+              <span className="text-foreground">dvleu</span>.dev
+            </span>
+          </a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex space-x-8 items-center">
-          {links}
-          {themeButton}
+          {/* Desktop */}
+          <div className="hidden md:flex space-x-8 items-center">
+            {links}
+            {themeButton}
+          </div>
+
+          {/* Mobile */}
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 text-foreground z-50"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile */}
-        <button
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 text-foreground z-50"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-
-        <div
-          className={cn(
-            "fixed inset-0 z-40 flex flex-col items-center justify-center space-y-8 text-xl md:hidden",
-            "bg-background/95 backdrop-blur-md transition-all duration-300",
-            isMenuOpen
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none",
-          )}
-        >
-          {links}
-          {themeButton}
-        </div>
+      {/* Outside the nav: its backdrop-blur would otherwise shrink this
+        fixed overlay to the nav's own box once the page is scrolled */}
+      <div
+        className={cn(
+          "fixed inset-0 z-30 flex flex-col items-center justify-center space-y-8 text-xl md:hidden",
+          "bg-background/95 backdrop-blur-md transition-opacity duration-300",
+          isMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none",
+        )}
+      >
+        {links}
+        {themeButton}
       </div>
-    </nav>
+    </>
   );
 };
