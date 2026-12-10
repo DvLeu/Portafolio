@@ -20,24 +20,36 @@ const projects = [
   {
     title: "On-Demand Home Services Mobile App",
     logo: Wrench,
-    description:
-      "Built and hardened the 5-microservice Java 21/Quarkus backend of an on-demand mobile app that matches customers with nearby providers for home jobs and errands, running on Google Cloud (Cloud Run, Pub/Sub, PostgreSQL/PostGIS) with Peiix payments, provider payouts with encrypted bank data, and Firebase/OIDC auth.",
+    summary: "Backend for a mobile app that matches customers with nearby providers for home jobs and errands.",
+    highlights: [
+      "5 Java 21/Quarkus microservices on Cloud Run and Pub/Sub",
+      "Geo-matching with PostgreSQL/PostGIS",
+      "Peiix payments, encrypted provider payouts and Firebase/OIDC auth",
+    ],
     tags: ["Java 21", "Quarkus", "Microservices", "GCP", "PostGIS", "Payments"],
     privateNote: "Professional work · private repository",
   },
   {
     title: "Multi-Tenant Workforce Identity Platform",
     logo: Fingerprint,
-    description:
-      "Built the Python 3.12/FastAPI backend for a regulated workforce identity and employment-records platform on AWS (ECS, RDS, Cognito), enforcing multi-tenant isolation and scoped RBAC in PostgreSQL 16 itself via Row Level Security and SECURITY DEFINER functions, with append-only audit trails, idempotent commands and OpenAPI 3.1 contracts.",
+    summary: "Python/FastAPI backend for a regulated workforce identity and employment-records platform on AWS.",
+    highlights: [
+      "Tenant isolation and scoped RBAC enforced in PostgreSQL 16 with Row Level Security",
+      "Append-only audit trails and idempotent commands",
+      "OpenAPI 3.1 contracts on ECS, RDS and Cognito",
+    ],
     tags: ["Python", "FastAPI", "PostgreSQL 16", "RLS", "AWS", "Multi-Tenant RBAC"],
     privateNote: "Professional work · private repository",
   },
   {
     title: "WorldCupPredicter",
     logo: Trophy,
-    description:
-      "Football match probability app focused on the 2026 World Cup. Combines Poisson goal models with the Dixon-Coles adjustment, time and tournament weighting, and ELO ratings to show win/draw odds, expected goals, and scoreline heatmaps.",
+    summary: "Match probability app for the 2026 World Cup.",
+    highlights: [
+      "Poisson goal models with the Dixon-Coles adjustment",
+      "ELO ratings plus time and tournament weighting",
+      "Win/draw odds, expected goals and scoreline heatmaps",
+    ],
     tags: ["Python", "Dash", "Plotly", "pandas", "SciPy", "Vercel"],
     githubUrl: "https://github.com/DvLeu/WorldCupPredicter",
     liveUrl: "https://world-cup-predicter.vercel.app/",
@@ -45,48 +57,72 @@ const projects = [
   {
     title: "Alvasu Cost Center",
     logo: Calculator,
-    description:
-      "Offline-first desktop app for a beverage business: tracks ingredient prices, daily production, and per-flavor costs. A Flask API keeps all cost logic in one place, so the browser and Electron builds share the same results.",
+    summary: "Offline-first desktop app that tracks costs for a beverage business.",
+    highlights: [
+      "Ingredient prices, daily production and per-flavor costs",
+      "All cost logic in a single Flask API",
+      "Browser and Electron builds share the same results",
+    ],
     tags: ["React", "Flask", "SQLite", "Electron", "Vite"],
     githubUrl: "https://github.com/DvLeu/AlvasuReportCenter",
   },
   {
     title: "HealthMed",
     logo: Stethoscope,
-    description:
-      "Session-based medical diagnosis REST API. Collects patient data and initial symptoms, asks adaptive yes/no questions to narrow down candidates, and returns the three most likely conditions ranked by a two-way symptom similarity score.",
+    summary: "Session-based medical diagnosis REST API.",
+    highlights: [
+      "Adaptive yes/no questions narrow down candidates",
+      "Ranks conditions by a two-way symptom similarity score",
+      "Returns the three most likely conditions",
+    ],
     tags: ["Python", "FastAPI", "Pydantic", "KNN", "REST API"],
     githubUrl: "https://github.com/DvLeu/HealthMed",
   },
   {
     title: "Cineteca Digital",
     logo: Clapperboard,
-    description:
-      "Digital cinematheque with a Flask REST API for movies, users, ratings, and comments, MongoDB aggregation-based statistics and recommendations, an Angular frontend, and a Dockerized Cassandra data model.",
+    summary: "Digital cinematheque for movies, users, ratings and comments.",
+    highlights: [
+      "Flask REST API with an Angular frontend",
+      "MongoDB aggregation statistics and recommendations",
+      "Dockerized Cassandra data model",
+    ],
     tags: ["Python", "Flask", "MongoDB", "Angular", "Cassandra", "Docker"],
     githubUrl: "https://github.com/DvLeu/CinetecaDigital",
   },
   {
     title: "Lnap — Educational Programming Tools",
     logo: GraduationCap,
-    description:
-      "Two tools delivered under an institutional research contract: an interactive programming visualization platform and a pseudocode-to-Python translator, adopted in live lectures and validated by 80+ first-semester students.",
+    summary: "Two teaching tools delivered under an institutional research contract.",
+    highlights: [
+      "Interactive programming visualization platform",
+      "Pseudocode-to-Python translator",
+      "Used in live lectures and validated by 80+ students",
+    ],
     tags: ["Python", "Education", "Research"],
     privateNote: "Institutional research work · private repository",
   },
   {
     title: "RustParser",
     logo: Braces,
-    description:
-      "Compiler front-end for a subset of Rust. A JavaCC grammar defines the lexer and parser that validate variable and function declarations, control flow, comments, and arithmetic and logical expressions.",
+    summary: "Compiler front-end for a subset of Rust.",
+    highlights: [
+      "Lexer and parser defined with a JavaCC grammar",
+      "Validates declarations, control flow and comments",
+      "Parses arithmetic and logical expressions",
+    ],
     tags: ["Java", "JavaCC", "Compiler Design", "Rust"],
     githubUrl: "https://github.com/DvLeu/RustCodeAnalyzer",
   },
   {
     title: "Web Portfolio",
     logo: LayoutTemplate,
-    description:
-      "This site: a personal portfolio with dark/light themes, scroll reveal animations, and a responsive layout, deployed on Vercel.",
+    summary: "This site: my personal portfolio, deployed on Vercel.",
+    highlights: [
+      "Dark and light themes",
+      "Scroll reveal animations",
+      "Responsive layout",
+    ],
     tags: ["React", "JavaScript", "Tailwind CSS", "Vite", "Vercel"],
     githubUrl: "https://github.com/DvLeu/Portafolio",
   },
@@ -106,7 +142,7 @@ export const ProjectSection = () => {
           {projects.map((project) => (
             <article
               key={project.title}
-              className="bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+              className="bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col"
             >
               <div className="h-48 overflow-hidden">
                 <div
@@ -116,17 +152,31 @@ export const ProjectSection = () => {
                   <project.logo size={56} strokeWidth={1.5} className="text-primary" />
                 </div>
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-1">
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag) => (
                     <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
                 <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
+                <p className="text-foreground/90 font-medium mb-4">
+                  {project.summary}
                 </p>
-                <div className="flex items-center gap-4">
+                <ul className="space-y-2 mb-6">
+                  {project.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex gap-3 text-sm text-muted-foreground"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                      />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center gap-4 mt-auto">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
